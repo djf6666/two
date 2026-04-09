@@ -1,0 +1,503 @@
+﻿<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>CURATOR | Digital Portfolio</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#f9f9f9",
+                        "secondary-dim": "#9f9d9d",
+                        "tertiary-container": "#edeaed",
+                        "primary": "#c6c6c7",
+                        "tertiary-dim": "#edeaed",
+                        "surface-container-high": "#1f1f1f",
+                        "on-primary-container": "#d0d0d0",
+                        "on-error": "#490013",
+                        "surface-container": "#191919",
+                        "background": "#0e0e0e",
+                        "on-primary-fixed-variant": "#5a5c5c",
+                        "primary-fixed": "#e2e2e2",
+                        "error": "#ec7c8a",
+                        "outline-variant": "#484848",
+                        "inverse-primary": "#5e5f60",
+                        "on-secondary-fixed-variant": "#5c5b5b",
+                        "primary-container": "#454747",
+                        "on-tertiary-fixed-variant": "#666668",
+                        "surface-dim": "#0e0e0e",
+                        "surface-variant": "#262626",
+                        "on-surface-variant": "#ababab",
+                        "on-secondary-fixed": "#403f3f",
+                        "inverse-on-surface": "#555555",
+                        "on-primary": "#3f4041",
+                        "on-secondary": "#202020",
+                        "on-secondary-container": "#c1bfbe",
+                        "on-error-container": "#ff97a3",
+                        "surface-container-lowest": "#000000",
+                        "secondary-container": "#3c3b3b",
+                        "surface-container-highest": "#262626",
+                        "on-tertiary": "#5f5f61",
+                        "error-container": "#7f2737",
+                        "on-background": "#e5e5e5",
+                        "primary-dim": "#b8b9b9",
+                        "on-primary-fixed": "#3e4040",
+                        "error-dim": "#b95463",
+                        "surface-tint": "#c6c6c7",
+                        "on-surface": "#e5e5e5",
+                        "secondary-fixed": "#e5e2e1",
+                        "tertiary-fixed": "#f5f3f5",
+                        "tertiary": "#fbf8fb",
+                        "surface": "#0e0e0e",
+                        "secondary-fixed-dim": "#d6d4d3",
+                        "surface-bright": "#2c2c2c",
+                        "outline": "#757575",
+                        "on-tertiary-container": "#575659",
+                        "primary-fixed-dim": "#d4d4d4",
+                        "tertiary-fixed-dim": "#e7e4e7",
+                        "on-tertiary-fixed": "#4a494b",
+                        "secondary": "#9f9d9d",
+                        "surface-container-low": "#131313",
+                        "accent-purple": "#8B5CF6",
+                        "accent-violet": "#A855F7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter", "PingFang SC", "system-ui", "sans-serif"],
+                        "body": ["Inter", "PingFang SC", "system-ui", "sans-serif"],
+                        "label": ["Inter", "PingFang SC", "system-ui", "sans-serif"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', 'PingFang SC', sans-serif; background-color: #000000; color: #e5e5e5; overflow-x: hidden; }
+        .glass-card { background: rgba(18, 18, 18, 0.4); backdrop-filter: blur(24px); }
+        .liquid-silver-gradient { background: linear-gradient(135deg, #c6c6c7 0%, #454747 100%); }
+        .icon { display: inline-flex; align-items: center; justify-content: center; line-height: 1; }
+        .icon svg { width: 1em; height: 1em; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+        .icon-heart svg { fill: none; }
+        .icon-heart.filled svg { fill: currentColor; stroke: currentColor; }
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #000000; }
+        ::-webkit-scrollbar-thumb { background: #1f1f1f; }
+
+        /* 3D Hero Styles */
+        .hero-perspective {
+            perspective: 1200px;
+            transform-style: preserve-3d;
+        }
+        .hero-layer {
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+            will-change: transform;
+        }
+        .layer-bg { transform: translateZ(-80px); }
+        .layer-mid { transform: translateZ(20px); }
+        .layer-fg { transform: translateZ(100px); }
+        
+        .purple-glow {
+            background: radial-gradient(circle at center, rgba(139, 92, 246, 0.1) 0%, transparent 70%);
+        }
+        
+        .glass-highlight {
+            position: relative;
+        }
+        .glass-highlight::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            border: 1px solid rgba(168, 85, 247, 0.15);
+            pointer-events: none;
+        }
+
+        .push-active {
+            transform: scale(0.97) !important;
+            transition: transform 0.1s ease-out !important;
+        }
+
+        #particle-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body class="selection:bg-accent-purple/30 selection:text-white" data-demoway-document-id="o7h8iar4nrs8ozfxny4vwkg0">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-[100] bg-black/40 backdrop-blur-[20px]">
+<div class="flex justify-between items-center w-full px-[120px] py-6 max-w-[1920px] mx-auto">
+<div class="text-xl font-bold tracking-tighter text-[#c6c6c7]" style="">Personal Designer</div>
+<div class="hidden md:flex items-center gap-10 font-light tracking-tight text-[#c6c6c7]">
+<a class="text-[#c6c6c7] font-semibold border-b-2 border-[#c6c6c7] pb-1" href="#" style="">Home</a>
+<a class="text-[#c6c6c7]/60 hover:text-[#c6c6c7] transition-colors" href="#about" style="">About</a>
+<a class="text-[#c6c6c7]/60 hover:text-[#c6c6c7] transition-colors" href="#works" style="">Project</a>
+<a class="text-[#c6c6c7]/60 hover:text-[#c6c6c7] transition-colors" href="#experience" style="">Experience</a>
+<a class="text-[#c6c6c7]/60 hover:text-[#c6c6c7] transition-colors" href="#contact" style="">Contact</a>
+</div>
+<button class="liquid-silver-gradient text-on-primary font-medium px-8 py-2.5 rounded-xl hover:scale-95 duration-300 transition-all" style="">
+            Hire Me
+        </button>
+</div>
+</nav>
+<!-- Hero Section -->
+<section class="relative min-h-screen flex items-center justify-center overflow-hidden bg-black hero-perspective" id="hero-trigger">
+<!-- Particle Canvas -->
+<canvas height="4250" id="particle-canvas" width="1280"></canvas>
+<!-- Ambient Background Elements -->
+<div class="absolute top-[10%] left-[20%] w-[600px] h-[600px] bg-accent-purple/5 rounded-full blur-[120px] animate-pulse"></div>
+<div class="absolute bottom-[10%] right-[15%] w-[700px] h-[700px] bg-accent-violet/5 rounded-full blur-[140px]"></div>
+<div class="hero-layer relative z-10 text-center px-[120px] w-full max-w-5xl cursor-pointer" id="hero-card" style="transform: rotateX(8.2528deg) rotateY(-7.12525deg);">
+<!-- Layer 1: Background Glow -->
+<div class="layer-bg absolute inset-0 purple-glow blur-[100px] opacity-40"></div>
+<!-- Layer 2: Mid-ground Frosted Plate -->
+<div class="layer-mid absolute inset-[-60px] glass-card rounded-[3rem] border border-white/5 glass-highlight backdrop-blur-xl -z-10 shadow-[0_0_100px_rgba(0,0,0,0.8)]"></div>
+<!-- Layer 3: Foreground Content -->
+<div class="layer-fg flex flex-col items-center">
+<div class="mb-8">
+<span class="text-[0.6875rem] uppercase tracking-[0.6em] text-accent-purple font-label font-bold" style=""><span style="letter-spacing: 4.4px;" class="">Always love design</span></span>
+</div>
+<h1 class="text-[10rem] font-black tracking-tighter text-on-background leading-none select-none drop-shadow-[0_30px_60px_rgba(0,0,0,0.8)]" id="multilingual-hello" style="">
+<span class="block transform-gpu transition-all duration-1000" style="">BONJOUR</span>
+</h1>
+<p class="mt-12 text-lg font-light text-on-surface-variant max-w-2xl mx-auto leading-relaxed" style="">Welcome to my space. Here you will see my experiences and projects. I hope you can gain something from them. Thank you.</p>
+<div class="mt-14">
+<a class="group flex items-center gap-3 text-primary hover:text-accent-purple font-medium transition-all" href="#works" style="">
+                    View Portfolio
+                    <span class="icon text-sm group-hover:translate-x-1 transition-transform" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- About Section -->
+<section class="py-40 px-[120px] bg-surface" id="about">
+<div class="max-w-[1920px] mx-auto grid grid-cols-12 gap-24 items-center">
+<!-- Left: Portrait Photo -->
+<div class="col-span-5 relative group">
+<div class="absolute -inset-8 bg-accent-purple/5 rounded-[3rem] blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-1000"></div>
+<div class="aspect-[4/5] rounded-[2rem] overflow-hidden bg-surface-container shadow-[0_40px_100px_rgba(0,0,0,0.4)] relative">
+<img alt="Portrait" class="w-full h-full object-cover grayscale brightness-90 contrast-110 hover:scale-105 transition-transform duration-[2000ms]" src="./2b9c62f86a5c8e41d1c5740b86ce2454.jpg" style="">
+</div>
+</div>
+<!-- Right: Details -->
+<div class="col-span-7">
+<div class="mb-4">
+<span class="text-[0.6875rem] uppercase tracking-[0.2em] text-primary/60 font-label" style="">Curator Identity</span>
+</div>
+<h2 class="text-[4.5rem] font-bold tracking-tight text-on-background mb-10 leading-[1.1]" style=""></h2><h2 class="text-[3.5rem] font-extrabold tracking-tight text-on-background mb-8 leading-tight" style="--tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-position: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246 / 0.5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout: ; --tw-contain-paint: ; --tw-contain-style: ; font-size: 3.5rem; font-weight: 800; line-height: 1.25; --tw-text-opacity: 1; color: rgb(229, 229, 229); outline: none !important;">戴锦峰&nbsp; JinFeng DAI</h2>
+<div class="space-y-14">
+<div>
+<h4 class="text-[0.6875rem] font-bold uppercase tracking-[0.3em] text-accent-purple mb-6" style="">Concept</h4>
+<p class="text-xl text-on-surface-variant leading-relaxed font-light" style=""><span style="font-size: 18px;" class="">Design is not just about appearance; it is also about the way it is created. I focus on creating human-centered service experiences, finding a balance between form and functional depth.</span></p>
+</div>
+<div class="grid grid-cols-2 gap-10">
+<div class="p-10 rounded-2xl bg-surface-container-low border border-white/5">
+<h5 class="text-primary font-medium mb-3" style="">Education</h5>
+<p class="text-sm text-on-surface-variant/70 leading-relaxed" style=""><span style="color: rgba(171, 171, 171, 0.8);" class="">Currently studying as a graduate student at the School of Architecture and Art, Hefei University of Technology</span></p>
+</div>
+<div class="p-10 rounded-2xl bg-surface-container-low border border-white/5">
+<h5 class="text-primary font-medium mb-3" style="">Experience</h5>
+<p class="text-sm text-on-surface-variant/70 leading-relaxed" style=""><span style="color: rgba(171, 171, 171, 0.8);">Industrial designer, specializing in interaction design, service design, parametric design, product integration design, form design, and other fields</span></p>
+</div>
+</div>
+<div class="flex items-center gap-8 pt-6">
+<a class="glass-card flex items-center gap-3 px-10 py-5 rounded-2xl border border-outline-variant/10 hover:border-accent-purple/30 hover:bg-surface-bright/40 transition-all duration-500" href="https://github.com/djf6666" target="_blank" rel="noopener noreferrer" style="">
+<span class="icon text-accent-purple" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 18-6-6 6-6"></path><path d="m15 6 6 6-6 6"></path></svg></span>
+<span class="font-medium text-sm tracking-wide" style="">GitHub Repository</span>
+</a><button class="glass-card flex items-center gap-3 px-10 py-5 rounded-2xl border border-outline-variant/10 hover:border-accent-purple/30 hover:bg-surface-bright/40 transition-all duration-500 group" id="like-button" style="">
+<span class="icon icon-heart transition-all duration-300 group-active:scale-125" id="like-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-6.716-4.351-9.193-8.315C.886 9.62 2.221 6 5.714 6c2.05 0 3.252 1.11 4.286 2.477C11.034 7.11 12.236 6 14.286 6c3.493 0 4.828 3.62 2.907 6.685C18.716 16.649 12 21 12 21z"></path></svg></span>
+<span class="font-medium text-sm tracking-wide" id="like-count" style="">1.2k</span>
+</button>
+<div class="flex gap-6 items-center">
+<span class="icon text-primary/20" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m4 6 6 6-6 6"></path><path d="M13 18h7"></path></svg></span>
+<span class="icon text-primary/20" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5z"></path><path d="m3 12 9 5 9-5"></path><path d="m3 16 9 5 9-5"></path></svg></span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Works Grid Section -->
+<section class="py-40 px-[120px] bg-surface-container-lowest" id="works">
+<div class="max-w-[1920px] mx-auto">
+<div class="flex justify-between items-end mb-24">
+<div>
+<span class="text-[0.6875rem] uppercase tracking-[0.2em] text-primary/60 font-label" style="">Selected Artifacts</span>
+<h3 class="text-[5rem] font-bold tracking-tighter text-on-background mt-4" style="">Project</h3>
+</div>
+<div class="text-on-surface-variant/60 max-w-sm text-right font-light text-lg italic" style="">
+                Project results during the study period
+            </div>
+</div>
+<!-- Works Grid -->
+<div class="grid grid-cols-12 gap-10">
+<!-- Project 1 -->
+<div class="col-span-8 group relative overflow-hidden rounded-[2.5rem] bg-surface-container h-[600px]">
+<img alt="Project 1" class="absolute inset-0 w-full h-full object-cover transition-transform duration-[2s] group-hover:scale-110 opacity-70" src="./brake-caliper-scene.png" style="">
+<div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-80"></div>
+<div class="absolute bottom-12 left-12">
+<span class="text-[0.6rem] uppercase tracking-[0.4em] text-accent-purple font-bold" style="">Product · 2026</span>
+<h4 class="text-3xl font-bold text-white mt-3 tracking-tight" style="">BRAKE CALIPER</h4>
+</div>
+</div>
+<!-- Project 2 -->
+<div class="col-span-4 group relative overflow-hidden rounded-[2.5rem] bg-surface-container h-[600px]">
+<img alt="Project 2" class="absolute inset-0 w-full h-full object-cover transition-transform duration-[2s] group-hover:scale-110 opacity-50" src="./12.png" style="">
+<div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-80"></div>
+<div class="absolute bottom-12 left-12">
+<span class="text-[0.6rem] uppercase tracking-[0.4em] text-accent-purple font-bold" style="">Product · 2026</span>
+<h4 class="text-3xl font-bold text-white mt-3 tracking-tight" style="">AIR PURIFICATION</h4>
+</div>
+</div>
+<!-- Project 3 -->
+<div class="col-span-4 group relative overflow-hidden rounded-[2.5rem] bg-surface-container h-[500px]">
+<img alt="Project 3" class="absolute inset-0 w-full h-full object-cover transition-transform duration-[2s] group-hover:scale-110 opacity-50" src="./14.png" style="">
+<div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-80"></div>
+<div class="absolute bottom-12 left-12">
+<span class="text-[0.6rem] uppercase tracking-[0.4em] text-accent-purple font-bold" style="">Product · 2026</span>
+<h4 class="text-2xl font-bold text-white mt-3 tracking-tight" style="">BIONIC DESIGN</h4>
+</div>
+</div>
+<!-- Project 4 -->
+<div class="col-span-4 group relative overflow-hidden rounded-[2.5rem] bg-surface-container h-[500px]">
+<img alt="Project 4" class="absolute inset-0 w-full h-full object-cover transition-transform duration-[2s] group-hover:scale-110 opacity-50" src="./ss.png" style="">
+<div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-80"></div>
+<div class="absolute bottom-12 left-12">
+<span class="text-[0.6rem] uppercase tracking-[0.4em] text-accent-purple font-bold" style="">Jewelry Design · 2026</span>
+<h4 class="text-2xl font-bold text-white mt-3 tracking-tight" style="">JEWELRY BRAND</h4>
+</div>
+</div>
+<!-- Project 5 -->
+<div class="col-span-4 group relative overflow-hidden rounded-[2.5rem] bg-surface-container h-[500px]">
+<img alt="Project 5" class="absolute inset-0 w-full h-full object-cover transition-transform duration-[2s] group-hover:scale-110 opacity-50" src="./13.png" style="">
+<div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-80"></div>
+<div class="absolute bottom-12 left-12">
+<span class="text-[0.6rem] uppercase tracking-[0.4em] text-accent-purple font-bold" style="">App UI · 2026</span>
+<h4 class="text-2xl font-bold text-white mt-3 tracking-tight" style="">CLOUD MARKET</h4>
+</div>
+</div>
+<!-- Coming Soon Card -->
+<div class="col-span-12 group relative overflow-hidden rounded-[2.5rem] bg-surface-container h-[240px] flex items-center justify-center border border-dashed border-white/10 hover:border-accent-purple/40 transition-colors duration-700">
+<div class="flex items-center gap-6 text-white/20 group-hover:text-white/60 transition-all duration-700">
+<span class="icon text-5xl" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 1 1 8 0v3"></path></svg></span>
+<span class="text-4xl font-black tracking-tighter uppercase" style="">To be continued</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="w-full py-16 bg-black border-t border-white/5">
+<div class="flex flex-col md:flex-row justify-between items-center w-full px-[120px] max-w-[1920px] mx-auto text-[0.6875rem] uppercase tracking-[0.2em] text-primary/40">
+<div class="mb-8 md:mb-0" style="">© 2026 THE NOCTURNAL CURATOR. ALL RIGHTS RESERVED.</div>
+<div class="flex gap-12">
+<a class="hover:text-accent-purple transition-colors duration-300" href="https://github.com/djf6666" target="_blank" rel="noopener noreferrer" style="">GitHub</a>
+<a class="hover:text-accent-purple transition-colors duration-300" href="#" style="">LinUXdO</a>
+<a class="hover:text-accent-purple transition-colors duration-300" href="https://www.douyin.com/user/self" target="_blank" rel="noopener noreferrer" style="">DOUYIN</a>
+<a class="hover:text-accent-purple transition-colors duration-300" href="https://www.xiaohongshu.com/user/profile/62353fb7000000001000b5ff" target="_blank" rel="noopener noreferrer" style="">XIAOHONG SHU</a>
+</div>
+</div>
+</footer>
+<script>
+    // Particle System Logic
+    const canvas = document.getElementById('particle-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    const particleCount = 120;
+    
+    let mouse = { x: -1000, y: -1000 };
+
+    function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    class Particle {
+        constructor() {
+            this.init();
+        }
+
+        init() {
+            this.x = Math.random() * canvas.width;
+            this.y = Math.random() * canvas.height;
+            this.size = Math.random() * 2 + 0.5;
+            this.baseX = this.x;
+            this.baseY = this.y;
+            this.density = (Math.random() * 30) + 1;
+            this.opacity = Math.random() * 0.5 + 0.1;
+            this.color = '#8B5CF6';
+        }
+
+        draw() {
+            ctx.fillStyle = this.color;
+            ctx.globalAlpha = this.opacity;
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // Subtle glow
+            if(Math.random() > 0.98) {
+                ctx.shadowBlur = 15;
+                ctx.shadowColor = this.color;
+            } else {
+                ctx.shadowBlur = 0;
+            }
+        }
+
+        update() {
+            let dx = mouse.x - this.x;
+            let dy = mouse.y - this.y;
+            let distance = Math.sqrt(dx * dx + dy * dy);
+            let forceDirectionX = dx / distance;
+            let forceDirectionY = dy / distance;
+            let maxDistance = 300;
+            let force = (maxDistance - distance) / maxDistance;
+            let directionX = forceDirectionX * force * this.density;
+            let directionY = forceDirectionY * force * this.density;
+
+            if (distance < maxDistance) {
+                this.x -= directionX;
+                this.y -= directionY;
+                this.opacity = 0.8;
+            } else {
+                if (this.x !== this.baseX) {
+                    let dx = this.x - this.baseX;
+                    this.x -= dx / 20;
+                }
+                if (this.y !== this.baseY) {
+                    let dy = this.y - this.baseY;
+                    this.y -= dy / 20;
+                }
+                this.opacity = Math.max(0.1, this.opacity - 0.01);
+            }
+        }
+    }
+
+    function initParticles() {
+        particles = [];
+        for (let i = 0; i < particleCount; i++) {
+            particles.push(new Particle());
+        }
+    }
+
+    function animateParticles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = 0; i < particles.length; i++) {
+            particles[i].draw();
+            particles[i].update();
+        }
+        requestAnimationFrame(animateParticles);
+    }
+
+    initParticles();
+    animateParticles();
+
+    // 3D Mouse Interaction Logic
+    const trigger = document.getElementById('hero-trigger');
+    const card = document.getElementById('hero-card');
+    
+    let mouseX = 0;
+    let mouseY = 0;
+    let currentX = 0;
+    let currentY = 0;
+    const sensitivity = 0.12; 
+    const lerpFactor = 0.08; 
+
+    window.addEventListener('mousemove', (e) => {
+        const rect = trigger.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        
+        mouseX = (x / (rect.width / 2)) * sensitivity * 100;
+        mouseY = (y / (rect.height / 2)) * sensitivity * 100;
+
+        // Update particle mouse coords
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+    });
+
+    window.addEventListener('mouseout', () => {
+        mouse.x = -1000;
+        mouse.y = -1000;
+    });
+
+    function animate3D() {
+        currentX += (mouseX - currentX) * lerpFactor;
+        currentY += (mouseY - currentY) * lerpFactor;
+        
+        const rotX = Math.max(-15, Math.min(15, -currentY));
+        const rotY = Math.max(-15, Math.min(15, currentX));
+        
+        card.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+        requestAnimationFrame(animate3D);
+    }
+    animate3D();
+
+    // Click Push Effect
+    card.addEventListener('mousedown', () => card.classList.add('push-active'));
+    window.addEventListener('mouseup', () => card.classList.remove('push-active'));
+
+    // Multilingual Hello logic
+    const helloTexts = ["HELLO", "HOLA", "BONJOUR", "CIAO", "NAMASTE", "HALLO"];
+    let currentIndex = 0;
+    const helloElement = document.querySelector('#multilingual-hello span');
+
+    setInterval(() => {
+        helloElement.classList.add('opacity-0', 'translate-y-6');
+        setTimeout(() => {
+            currentIndex = (currentIndex + 1) % helloTexts.length;
+            helloElement.textContent = helloTexts[currentIndex];
+            helloElement.classList.remove('opacity-0', 'translate-y-6');
+        }, 600);
+    }, 3500);
+</script>
+<script>
+    const likeBtn = document.getElementById('like-button');
+    const likeIcon = document.getElementById('like-icon');
+    const likeCount = document.getElementById('like-count');
+    let liked = false;
+    let count = 1.2;
+
+    likeBtn.addEventListener('click', () => {
+        liked = !liked;
+        if (liked) {
+            likeIcon.classList.add('filled');
+            likeIcon.classList.add('text-accent-purple');
+            likeIcon.style.textShadow = '0 0 15px rgba(139, 92, 246, 0.6)';
+            likeCount.textContent = '1.3k';
+            likeCount.classList.add('text-accent-purple');
+        } else {
+            likeIcon.classList.remove('filled');
+            likeIcon.classList.remove('text-accent-purple');
+            likeIcon.style.textShadow = 'none';
+            likeCount.textContent = '1.2k';
+            likeCount.classList.remove('text-accent-purple');
+        }
+    });
+</script></body></html>
+
+
+
+
+
+
+
